@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Title Only for YouTube</h1>
+
+  <h2>Thumbnails (other channels)</h2>
+  <label><input type="radio" name="thumbMode" value="lock"> Lock (padlock, click peek to view)</label>
+  <label><input type="radio" name="thumbMode" value="blur"> Blur</label>
+  <label><input type="radio" name="thumbMode" value="hide"> Hide completely</label>
+  <label><input type="radio" name="thumbMode" value="show"> Show all (off)</label>
+
+  <h2>Video titles</h2>
+  <label><input type="radio" name="titleFormat" value="lowercase"> lowercase</label>
+  <label><input type="radio" name="titleFormat" value="sentence"> Capitalise sentence</label>
+  <label><input type="radio" name="titleFormat" value="words"> Capitalise Words</label>
+  <label><input type="radio" name="titleFormat" value="none"> Do not modify</label>
+
+  <h2>Channels that show thumbnails</h2>
+  <div class="row">
+    <input id="newCh" type="text" placeholder="@handle, name or channel URL">
+    <button id="addBtn">Add</button>
+  </div>
+  <button id="addCurrent" class="wide">Add channel of current tab</button>
+  <div id="status"></div>
+  <ul id="list"></ul>
+
+  <script src="popup.js"></script>
+</body>
+</html>

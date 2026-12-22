@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Title Only for YouTube",
+  "version": "1.0.0",
+  "description": "Locks or hides YouTube thumbnails so you judge videos by title. Whitelist channels whose thumbnails you want to see. Optional title formatting.",
+  "permissions": ["storage"],
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Title Only for YouTube",
+    "default_icon": { "16": "icon16.png", "48": "icon48.png" }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

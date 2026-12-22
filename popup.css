@@ -1,0 +1,17 @@
+body { width: 330px; margin: 0; padding: 14px; background: #1f1f1f; color: #eee; font: 13px system-ui, sans-serif; }
+h1 { font-size: 15px; margin: 0 0 8px; }
+h2 { font-size: 13px; margin: 14px 0 6px; color: #aaa; font-weight: 600; }
+label { display: block; padding: 3px 0; cursor: pointer; }
+.row { display: flex; gap: 6px; }
+input[type=text] { flex: 1; padding: 6px 8px; background: #2d2d2d; color: #eee; border: 1px solid #444; border-radius: 6px; }
+button { padding: 6px 10px; background: #3ea6ff; color: #000; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; }
+button.wide { width: 100%; margin-top: 6px; background: #333; color: #eee; font-weight: 500; }
+button.wide:hover { background: #444; }
+#status { min-height: 16px; margin-top: 6px; color: #8fd18f; font-size: 12px; }
+#status.err { color: #ff8a8a; }
+ul { list-style: none; padding: 0; margin: 6px 0 0; max-height: 160px; overflow-y: auto; }
+li { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; background: #2a2a2a; border-radius: 6px; margin-bottom: 4px; }
+li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+li small { color: #888; margin-left: 4px; }
+li button { background: transparent; color: #ff8a8a; padding: 0 6px; font-size: 16px; }
+.empty { color: #777; font-size: 12px; }

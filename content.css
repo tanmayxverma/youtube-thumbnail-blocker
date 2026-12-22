@@ -1,0 +1,40 @@
+/* Hide thumbnails until the script has decided what to do (prevents a flash) */
+html.cbr-pending ytd-thumbnail,
+html.cbr-pending yt-thumbnail-view-model,
+html.cbr-pending .yt-lockup-view-model__content-image,
+html.cbr-pending [class*="shortsLockupViewModelHostThumbnail"] {
+  visibility: hidden !important;
+}
+
+.cbr-on { position: relative !important; overflow: hidden !important; border-radius: 12px; }
+
+/* HIDE: remove the thumbnail completely */
+.cbr-on[data-cbr-mode="hide"] { display: none !important; }
+
+/* LOCK: dark placeholder with a padlock */
+.cbr-on[data-cbr-mode="lock"]:not(.cbr-revealed) { background: #1c1c1c !important; min-height: 56px; }
+.cbr-on[data-cbr-mode="lock"]:not(.cbr-revealed) > *:not(.cbr-ctl) { visibility: hidden !important; }
+.cbr-on[data-cbr-mode="lock"]:not(.cbr-revealed)::before {
+  content: "\1F512";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; opacity: .55; pointer-events: none;
+}
+
+/* BLUR */
+.cbr-on[data-cbr-mode="blur"]:not(.cbr-revealed) > *:not(.cbr-ctl) {
+  filter: blur(28px) brightness(.6) !important;
+}
+
+/* Small buttons: peek / always show this channel */
+.cbr-ctl { display: none; position: absolute; top: 6px; left: 6px; gap: 4px; z-index: 10; }
+.cbr-on:not([data-cbr-mode="hide"]) > .cbr-ctl { display: flex; visibility: visible !important; }
+.cbr-on.cbr-revealed > .cbr-ctl { opacity: 0; transition: opacity .15s; }
+.cbr-on.cbr-revealed:hover > .cbr-ctl { opacity: 1; }
+.cbr-ctl button {
+  all: unset; cursor: pointer;
+  background: rgba(0,0,0,.78); color: #fff;
+  border-radius: 6px; padding: 3px 7px;
+  font: 12px/1.2 system-ui, sans-serif;
+}
+.cbr-ctl button:hover { background: #3ea6ff; color: #000; }
