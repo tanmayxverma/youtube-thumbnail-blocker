@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Title Only for YouTube",
-  "version": "1.0.0",
+  "name": "Title Only: YouTube Thumbnail Blocker",
+  "version": "1.0.1",
   "description": "Locks or hides YouTube thumbnails so you judge videos by title. Whitelist channels whose thumbnails you want to see. Optional title formatting.",
   "permissions": ["storage"],
   "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
